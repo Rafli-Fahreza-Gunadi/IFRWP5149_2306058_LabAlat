@@ -29,19 +29,24 @@ Batas dan asumsi:
 <!-- Tabel Identifikasi Aktor -->
 |    Aktor     |                Tujuan_terhadap_sistem                 |
 |--------------|-------------------------------------------------------|
-|  Mahasiswa   |Mengajukan KRS, Melihat Jadwal Kuliah, Mengunduh Bukti |
-|Admin_Akademik|                 Kelola Jadwal Kuliah                  |
+|  Mahasiswa   |      Mengajukan KRS, Mengunduh Bukti Pengajuan|       |
 |  Wali_Dosen  |                  Memproses Keputusan                  |
 
+
 <!-- Tabel Susuna Katalog use Case -->
-|  ID   |   Nama_use_case    |      Peran_dalam_model      |
-|-------|--------------------|-----------------------------|
-|SIA-R03|     Ajukan_KRS     |   Fungsi Utama Mahasiswa    |
-|SIA-R01|Lihat_Jadwal_Kuliah |   Fungsi Utama Mahasiswa    |
-|SIA-R05|    Unduh_Bukti     |Perilaku yang disertakan R03 |
-|SIA-R02|Kelola_Jadwal_Kuliah| Fungsi Utama Admin Akademik |
-|SIA-R06|Proses_Keputusan_KRS|   Fungsi Utama Dosen Wali   |
+|  ID   |   Nama_use_case    |Peran_dalam_model |
+|-------|--------------------|------------------|
+|SIA-UC01|     Ajukan_KRS     |     Mahasiswa    |
+|SIA-UC02|    Validasi_KRS    |      Sistem      |
+|SIA-UC03|    Unduh_Bukti     |    Mahasiswa     |
+|SIA-UC04|Proses_Kebutuhan_KRS|    Dosen Wali    |
 
 <!-- Relasi Include -->
+SIA-UC01 «include» SIA-UC02
+Alasan: Validasi dilakukan setiap kali mahasiswa mengajukan KRS
 
 <!-- Relasi Extand -->
+SIA-UC03 «extend» SIA-UC01
+Extension point: Bukti pengajuan tersedia.
+Kondisi: [mahasiswa memilih unduh].
+Alasan: pengajuan tetap berhasil tanpa mengunduh.
